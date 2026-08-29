@@ -1,4 +1,4 @@
-# AI Search-Orchestration CLI
+# AI Search-Orchestration
 
 A single-call, CLI-based AI search-orchestration platform. Give it one
 natural-language query (e.g. `"buy me a shoe under 5000"`) and it will:
