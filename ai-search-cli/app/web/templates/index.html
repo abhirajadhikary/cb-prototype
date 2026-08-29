@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Shopping Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <p class="hero__eyebrow">AI SHOPPING AGENT</p>
+    <h1 class="hero__heading">Find the right product.</h1>
+    <p class="hero__sub">Search the web, compare products, and get recommendations with real product links.</p>
+  </header>
+
+  <!-- ── Search bar ── -->
+  <section class="search-section">
+    {% if missing_keys %}
+    <div class="alert" role="alert">
+      Running in degraded mode — missing keys: <strong>{{ missing_keys | join(", ") }}</strong>
+    </div>
+    {% endif %}
+
+    <form id="search-form" autocomplete="off" novalidate>
+      <div class="search-bar">
+        <input
+          id="query-input"
+          type="search"
+          class="search-input"
+          placeholder='best 5g mobile under rs. 10000'
+          aria-label="Search query"
+          required
+          autofocus
+        />
+        <button type="submit" id="submit-btn" class="search-btn">
+          <span class="btn-label">Search</span>
+          <span class="btn-spinner" hidden aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="search-options">
+        <label class="option-label">
+          <input type="checkbox" id="opt-no-cache" /> Skip cache
+        </label>
+        <label class="option-label">
+          <input type="checkbox" id="opt-no-store" /> Skip vector store
+        </label>
+      </div>
+    </form>
+  </section>
+
+  <!-- ── Results ── -->
+  <section id="results-area" aria-live="polite" aria-label="Search results"></section>
+
+</div>
+
+<!-- ── Card template ── -->
+<template id="card-tpl">
+  <article class="product-card">
+    <p class="card__store">Online Store</p>
+    <h2 class="card__title"></h2>
+    <p class="card__desc"></p>
+    <div class="card__footer">
+      <span class="card__price"></span>
+      <span class="card__rating">Rating unavailable</span>
+    </div>
+    <a class="card__link" href="#" target="_blank" rel="noopener noreferrer">
+      View Product →
+    </a>
+  </article>
+</template>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
